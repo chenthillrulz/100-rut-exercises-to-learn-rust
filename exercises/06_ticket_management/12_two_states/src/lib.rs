@@ -7,10 +7,12 @@
 // and returns an `Option<&Ticket>`.
 
 use ticket_fields::{TicketDescription, TicketTitle};
+use std::collections::HashMap;
 
 #[derive(Clone)]
 pub struct TicketStore {
     tickets: Vec<Ticket>,
+    id_counter: u64
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -39,14 +41,45 @@ pub enum Status {
 
 impl TicketStore {
     pub fn new() -> Self {
+        let id_counter = 0;
+        
         Self {
             tickets: Vec::new(),
+            id_counter
         }
     }
-
-    pub fn add_ticket(&mut self, ticket: Ticket) {
-        self.tickets.push(ticket);
+    
+    fn generate_unique_id (& mut self) -> u64 {
+        self.id_counter += 1;
+        
+        return self.id_counter;
     }
+
+    pub fn add_ticket(&mut self, ticket_draft: TicketDraft) -> u64{
+        let new_id = self.generate_unique_id();
+        
+        let ticket = Ticket {
+            id: TicketId(new_id),
+            title: ticket_draft.title,
+            description: ticket_draft.description,
+            status: Status::ToDo
+        };
+       
+        self.tickets.push(ticket);
+        
+        new_id
+    }
+    
+    pub fn get<'a> (&'a self, id: u64) -> Option<&'a Ticket> {
+        for ticket in self.tickets.iter() {
+            if ticket.id ==  TicketId(id) {
+                return Some(ticket);
+            }
+        }
+        
+        None
+    }
+    
 }
 
 #[cfg(test)]

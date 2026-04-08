@@ -1,5 +1,6 @@
 // TODO: Implement `Index<&TicketId>` and `Index<TicketId>` for `TicketStore`.
 
+use std::ops::Index;
 use ticket_fields::{TicketDescription, TicketTitle};
 
 #[derive(Clone)]
@@ -57,6 +58,29 @@ impl TicketStore {
         self.tickets.iter().find(|&t| t.id == id)
     }
 }
+
+impl Index<TicketId> for TicketStore {
+    type Output = Ticket;
+
+    fn index(&self, index: TicketId) -> &Self::Output {
+        match self.get(index) {
+            Some (ticket) => ticket,
+            None => panic!("Unable to find the ticket")
+        }
+    }
+}
+
+impl Index<&TicketId> for TicketStore {
+    type Output = Ticket;
+
+    fn index(&self, index: &TicketId) -> &Self::Output {
+        match self.get(*index) {
+            Some (ticket) => ticket,
+            None => panic!("Unable to find the ticket")
+        }
+    }
+}
+
 
 #[cfg(test)]
 mod tests {

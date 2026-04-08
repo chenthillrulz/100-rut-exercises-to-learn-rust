@@ -3,9 +3,35 @@
 //  The docs for the `std::fmt` module are a good place to start and look for examples:
 //  https://doc.rust-lang.org/std/fmt/index.html#write
 
+use std::fmt::{Debug, Display, Formatter};
+use std::ptr::write;
+use crate::TicketNewError::TitleError;
+use std::error::Error;
+
 enum TicketNewError {
     TitleError(String),
     DescriptionError(String),
+}
+
+impl Debug for TicketNewError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        match self {
+            TicketNewError::TitleError(err) => write!(f,"{}", err),
+            TicketNewError::DescriptionError(err) => write!(f, "{}", err)
+        }
+    }
+}
+
+impl Display for TicketNewError {
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        match &self {
+            TicketNewError::TitleError(err) => write!(f,"{}", err),
+            TicketNewError::DescriptionError(err) => write!(f, "{}", err)
+        }
+    }
+}
+
+impl Error for TicketNewError {
 }
 
 // TODO: `easy_ticket` should panic when the title is invalid, using the error message
@@ -13,7 +39,19 @@ enum TicketNewError {
 //   When the description is invalid, instead, it should use a default description:
 //   "Description not provided".
 fn easy_ticket(title: String, description: String, status: Status) -> Ticket {
-    todo!()
+    match Ticket::new(title.clone(), description.clone(), status.clone()) {
+        Ok(ticket) => ticket,
+        Err(err) => {
+            match err {
+                TicketNewError::TitleError(err) => panic!("{}", err),
+                TicketNewError::DescriptionError(err) => {
+                    // Would have to further check for other errors, this is shortcut for exercise as we know there are no other errors
+                    let ticket: Ticket = Ticket::new(title, "Description not provided".to_string(), status).unwrap();
+                    ticket
+                }
+            }
+        },
+    }
 }
 
 #[derive(Debug, PartialEq, Clone)]

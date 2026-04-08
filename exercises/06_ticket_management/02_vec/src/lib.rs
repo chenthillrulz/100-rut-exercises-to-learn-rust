@@ -10,12 +10,38 @@
 //
 // We expect `fibonacci(0)` to return `0`, `fibonacci(1)` to return `1`,
 // `fibonacci(2)` to return `1`, and so on.
+
 pub fn fibonacci(n: u32) -> u32 {
+    let mut results: Vec<u32> = Vec::new();
+    results.reserve(n as usize);
+    
+    fibonacci_recur(n, &mut results)
+}
+
+pub fn fibonacci_recur (n: u32, results: &mut Vec<u32>) -> u32 {
     // TODO: implement the `fibonacci` function
     //
     // Hint: use a `Vec` to memoize the results you have already calculated
     // so that you don't have to recalculate them several times.
-    todo!()
+    if n == 0 {
+        return 0;
+    }
+    
+    if n < 2 {
+        return 1;
+    }
+    
+    match results.get(n as usize) { 
+        Some(i) => *i,
+        None => {
+            let ret =  fibonacci_recur(n-1, results) + fibonacci_recur(n-2, results);
+            println!("Setting result in cache index - {} val - {}", n+1, ret);
+            results.resize((n+1) as usize, ret);
+            // results.push(ret);
+            
+            ret
+        }
+    }
 }
 
 #[cfg(test)]

@@ -31,6 +31,15 @@ impl TicketStore {
     pub fn add_ticket(&mut self, ticket: Ticket) {
         self.tickets.push(ticket);
     }
+    
+    pub fn to_dos (&self) -> Vec<&Ticket> {
+        self.tickets.iter().filter(|&ticket| {
+            match ticket.status {
+                Status::ToDo => true,
+                _ => false
+            }
+        }).collect()
+    }
 }
 
 #[cfg(test)]

@@ -1,7 +1,12 @@
 // TODO: Flesh out the `WeekTemperatures` struct and its method implementations to pass the tests.
 
+use std::ops::Index;
+use std::slice::SliceIndex;
+use crate::Weekday::Wednesday;
+
 pub struct WeekTemperatures {
     // TODO
+    temps: [Option<i32>; 7]
 }
 
 pub enum Weekday {
@@ -14,17 +19,51 @@ pub enum Weekday {
     Sunday,
 }
 
+impl Weekday {
+    fn to_index (&self) -> usize {
+        match self {
+            Weekday::Monday => 0,
+            Weekday::Tuesday => 1,
+            Weekday::Wednesday => 2,
+            Weekday::Thursday => 3,
+            Weekday::Friday => 4,
+            Weekday::Saturday => 5,
+            Weekday::Sunday => 6
+        }
+    }
+}
+// 
+// impl SliceIndex<Weekday> for usize {
+//     type Output = usize;
+//     
+//     fn index(&self, index: Weekday) -> Self::Output {
+//         match index { 
+//             Weekday::Monday => 0,
+//             Weekday::Tuesday => 1,
+//             Weekday::Wednesday => 2,
+//             Weekday::Thursday => 3,
+//             Weekday::Friday => 4,
+//             Weekday::Saturday => 5,
+//             Weekday::Sunday => 6
+//         }
+//     }
+// }
+
 impl WeekTemperatures {
     pub fn new() -> Self {
-        todo!()
+       let temps: [Option<i32>; 7] = [None;7];
+        
+       Self {
+           temps
+       }
     }
 
     pub fn get_temperature(&self, day: Weekday) -> Option<i32> {
-        todo!()
+        self.temps[day.to_index()]
     }
 
     pub fn set_temperature(&mut self, day: Weekday, temperature: i32) {
-        todo!()
+        self.temps[day.to_index()] = Some(temperature);
     }
 }
 

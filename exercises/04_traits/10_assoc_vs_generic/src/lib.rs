@@ -13,6 +13,44 @@
 // You don't have to though: it's perfectly okay to write three separate
 // implementations manually. Venture further only if you're curious.
 
+pub trait Power<T, U> {
+    fn power (&self, n: U) -> T;
+}
+
+impl Power<u32, u32> for u32 {
+    fn power(&self, n: u32) -> u32 {
+        let mut result = 1;
+        
+        for _i in 1..=n {
+            result = result * self;
+        }
+        result
+    }
+}
+
+impl Power<u32, u16> for u32 {
+    fn power(&self, n: u16) -> u32 {
+        let mut result = 1;
+
+        for _i in 1..=n {
+            result = result * self;
+        }
+        result
+    }
+}
+
+impl Power<u32, &u32> for u32 {
+    fn power(&self, n: &u32) -> u32 {
+        let mut result = 1;
+
+        for _i in 1..=*n {
+            result = result * self;
+        }
+        result
+    }
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::Power;
@@ -20,18 +58,21 @@ mod tests {
     #[test]
     fn test_power_u16() {
         let x: u32 = 2_u32.power(3u16);
+        println!("first case - {}", x);
         assert_eq!(x, 8);
     }
 
     #[test]
     fn test_power_u32() {
         let x: u32 = 2_u32.power(3u32);
+        println!("second case - {}", x);
         assert_eq!(x, 8);
     }
 
     #[test]
     fn test_power_ref_u32() {
         let x: u32 = 2_u32.power(&3u32);
+        println!("third case - {}", x);
         assert_eq!(x, 8);
     }
 }

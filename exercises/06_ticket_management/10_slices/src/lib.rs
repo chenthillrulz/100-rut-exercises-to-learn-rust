@@ -1,6 +1,16 @@
 // TODO: Define a function named `sum` that takes a reference to a slice of `u32` and returns the sum of all
 //  elements in the slice.
 
+fn sum (sl: &[i32]) -> i32 {
+    let mut result: i32 = 0;
+    
+    for i in sl.iter() {
+        result += i;
+    }
+    
+    return result;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

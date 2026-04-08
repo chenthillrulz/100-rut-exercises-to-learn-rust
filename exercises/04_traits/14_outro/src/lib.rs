@@ -8,3 +8,69 @@
 //   It should be possible to print its debug representation.
 //
 // Tests are located in the `tests` folder—pay attention to the visibility of your types and methods.
+
+use std::ops::Add;
+
+#[derive(PartialEq, Debug, Copy, Clone)]
+pub struct SaturatingU16 {
+    value: u16
+}
+
+impl From<u8> for SaturatingU16 {
+    fn from(value: u8) -> Self {
+       let val:u16 = value as u16;
+        Self{value: val}
+    }
+}
+
+impl From<&u8> for SaturatingU16 {
+    fn from(value: &u8) -> Self {
+        let val:u16 = *value as u16;
+        Self{value: val}
+    }
+}
+
+impl From<u16> for SaturatingU16 {
+    fn from(value: u16) -> Self {
+        let val:u16 = value as u16;
+        Self{value: val}
+    }
+}
+
+impl From<&u16> for SaturatingU16 {
+    fn from(value: &u16) -> Self {
+        let val:u16 = *value as u16;
+        Self{value: val}
+    }
+}
+
+impl Add<SaturatingU16> for SaturatingU16 {
+    type Output = Self;
+    fn add(self, rhs: SaturatingU16) -> Self::Output {
+        let v = self.value.saturating_add(rhs.value);
+        Self{value: v}
+    }
+}
+
+impl Add<&SaturatingU16> for SaturatingU16 {
+    type Output = Self;
+    fn add(self, rhs: &SaturatingU16) -> Self::Output {
+        let v = self.value.saturating_add((*rhs).value);
+        Self{value: v}
+    }
+}
+
+impl Add<u16> for SaturatingU16 {
+    type Output =Self;
+    fn add(self, rhs: u16) -> Self::Output {
+        let v = self.value.saturating_add(rhs);
+        Self{value: v}
+    }
+}
+
+
+impl PartialEq<u16> for SaturatingU16 {
+    fn eq(&self, other: &u16) -> bool {
+        self.value == *other
+    }
+}

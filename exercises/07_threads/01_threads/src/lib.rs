@@ -15,7 +15,31 @@
 use std::thread;
 
 pub fn sum(v: Vec<i32>) -> i32 {
-    todo!()
+    let mid = v.len()/2;
+    
+    let s1 = v[0..mid].to_vec();
+    let s2 = v[mid..v.len()].to_vec();
+    
+    let handle1 = std::thread::spawn(|| {
+        let mut sum = 0;
+        for val in s1 {
+            sum = sum + val;
+        }
+        sum
+    });
+    
+    let handle2 = std::thread::spawn(|| {
+        let mut sum = 0;
+        for val in s2 {
+            sum = sum + val;
+        }
+        
+        sum
+    });
+    
+    let sum = handle1.join().unwrap() + handle2.join().unwrap();
+    
+    sum
 }
 
 #[cfg(test)]
